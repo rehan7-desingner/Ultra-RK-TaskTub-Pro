@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RK-TaskHub Pro | 100% Final Mastery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+    <div class="hub-particle-layer" id="particle-field" style="pointer-events:none;"></div>
+    <div class="glow-cursor" id="glow-cursor" style="pointer-events:none;"></div>
+
+    <!-- AUTH TERMINAL -->
+    <div id="auth-screen" class="auth-screen">
+        <div class="auth-card">
+            <div class="auth-logo">📈</div>
+            <h1>RK-TaskHub Pro</h1>
+            <p class="auth-label">Initialize Your Hub Terminal</p>
+            <form id="setup-form">
+                <div class="field">
+                    <label>Identity Name</label>
+                    <input type="text" id="setup-name" placeholder="Enter Your Name" required>
+                </div>
+                <div class="field-row">
+                    <div class="field">
+                        <label>Gender</label>
+                        <select id="setup-gender" required>
+                            <option value="" disabled selected>Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Age</label>
+                        <input type="number" id="setup-age" placeholder="Age" min="1" max="120" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Launch Hub Portal</button>
+            </form>
+            <div class="creator-tag">Created by <span>Rehan Israr Ali</span></div>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="main-app" class="app-container" style="display:none;">
+        <header class="header">
+            <div class="logo">
+                <span class="hub-icon">RK</span>
+                <h1>RK-TaskHub Pro</h1>
+            </div>
+            <div class="header-actions">
+                <div class="hub-battery" title="Focus Battery">
+                    <svg viewBox="0 0 40 20" width="40" height="18">
+                        <rect x="2" y="2" width="32" height="14" rx="2" class="batt-hull"></rect>
+                        <rect x="36" y="6" width="3" height="6" rx="1" class="batt-hull"></rect>
+                        <rect id="battery-fill" x="4" y="4" width="0" height="10" rx="1" class="batt-fill"></rect>
+                    </svg>
+                </div>
+                <button id="zen-toggle" class="icon-toggle" title="Rocket Focus">🚀</button>
+                <button id="theme-toggle" class="icon-toggle" title="Theme">☀️</button>
+                <button id="header-logout" class="icon-toggle danger-glow" title="Disconnect">🚪</button>
+            </div>
+        </header>
+
+        <!-- XP BAR -->
+        <div class="hub-gamification-stats">
+            <div class="xp-header-row">
+                <span class="auth-label" style="margin-bottom:0;">Hub Progress</span>
+                <span id="hub-level-display" class="level-badge">LVL 1</span>
+            </div>
+            <div class="xp-bar-container">
+                <div id="xp-bar-fill" class="xp-bar-fill" style="width:0%;"></div>
+            </div>
+        </div>
+
+        <!-- ZEN/ROCKET MODE -->
+        <div id="zen-focus-meter" style="display:none;">
+            <div class="focus-timer-display" id="focus-timer-val">25:00</div>
+            <div class="focus-controls">
+                <button id="pomodoro-btn" class="btn-focus">INITIATE FOCUS</button>
+                <button id="pomodoro-reset" class="btn-focus-alt">REBOOT</button>
+            </div>
+            <div class="soundscape-selector">
+                <span class="sound-icon" data-sound="lofi" title="Lo-Fi">🎧</span>
+                <span class="sound-icon" data-sound="rain" title="Rain">🌧️</span>
+                <span class="sound-icon" data-sound="cafe" title="Cafe">☕</span>
+                <span class="sound-icon" data-sound="binary" title="Binary">💻</span>
+                <span class="sound-icon" id="stop-sounds" title="Mute">🔇</span>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="pro-nav">
+            <button class="nav-tab active" data-view="hub">🏠 Hub</button>
+            <button class="nav-tab" data-view="calendar">🗓️ Calendar</button>
+            <button class="nav-tab" data-view="progress">📈 Progress</button>
+            <button class="nav-tab" data-view="history">📜 Log</button>
+            <button class="nav-tab" data-view="profile">👤 Identity</button>
+        </nav>
+
+        <!-- ====== VIEW: MAIN HUB ====== -->
+        <section id="view-hub" class="tab-view active">
+            <div class="welcome-row">
+                <h2 id="greeting-text">Welcome, RK</h2>
+                <div id="live-time" class="neon-clock">00:00:00</div>
+            </div>
+
+            <!-- PLAN BUTTON + INLINE FORM -->
+            <div class="action-bar-container">
+                <div class="action-bar">
+                    <button id="add-task-btn" class="btn-neon-hub">+ Plan New Objective</button>
+                    <button id="close-inline-plan" class="btn-icon-close" style="display:none;">&times; Close</button>
+                </div>
+                <div id="expandable-plan-zone" class="plan-zone">
+                    <form id="task-form">
+                        <input type="hidden" id="edit-id">
+                        <div class="field">
+                            <label>Objective Mission</label>
+                            <input type="text" id="task-title" placeholder="What do you want to achieve?" required>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label>Target Date</label>
+                                <input type="date" id="task-date" required>
+                            </div>
+                            <div class="field">
+                                <label>Target Time</label>
+                                <input type="time" id="task-time" required>
+                            </div>
+                        </div>
+                        <div class="field-row">
+                            <div class="field">
+                                <label>Priority</label>
+                                <select id="task-priority">
+                                    <option value="high">🔴 High</option>
+                                    <option value="medium" selected>🟠 Standard</option>
+                                    <option value="low">🟢 Low</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label>Category</label>
+                                <select id="task-category">
+                                    <option value="Work">🏢 Work</option>
+                                    <option value="Personal">🧘 Personal</option>
+                                    <option value="Study">📚 Study</option>
+                                    <option value="Other">⚙️ Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" id="submit-btn" class="btn btn-primary btn-block">🔒 Lock Directive</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- FILTER PILLS — NO SPAN INSIDE, just text -->
+            <div class="controls">
+                <div class="filter-group">
+                    <button class="f-pill active" data-filter="all" id="pill-all">All</button>
+                    <button class="f-pill" data-filter="active" id="pill-active">Active</button>
+                    <button class="f-pill" data-filter="done" id="pill-done">Resolved</button>
+                </div>
+                <input type="text" id="search-input" placeholder="Search..." class="hub-search">
+            </div>
+
+            <!-- TASK COUNTS ROW -->
+            <div class="task-counts-row">
+                <span>Total: <strong id="count-total">0</strong></span>
+                <span>Active: <strong id="count-active">0</strong></span>
+                <span>Done: <strong id="count-resolved">0</strong></span>
+            </div>
+
+            <div id="task-list" class="task-list"></div>
+            <div id="empty-state" class="empty-state" style="display:none;">
+                <span class="emoji">☕</span>
+                <p>No directives found. Plan one above!</p>
+            </div>
+        </section>
+
+        <!-- ====== VIEW: CALENDAR ====== -->
+        <section id="view-calendar" class="tab-view">
+            <div class="calendar-card">
+                <div class="cal-nav">
+                    <h3 id="current-month-display">Month Year</h3>
+                </div>
+                <div class="cal-days">
+                    <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div id="calendar-grid" class="cal-grid"></div>
+            </div>
+        </section>
+
+        <!-- ====== VIEW: PROGRESS (Day/Week/Month Charts) ====== -->
+        <section id="view-progress" class="tab-view">
+            <h3 class="section-title">📊 Productivity Report</h3>
+
+            <!-- Time Window Tabs -->
+            <div class="chart-tabs">
+                <button class="chart-tab active" data-window="day">Today</button>
+                <button class="chart-tab" data-window="week">This Week</button>
+                <button class="chart-tab" data-window="month">This Month</button>
+            </div>
+
+            <!-- Summary Stats -->
+            <div class="stats-row" id="chart-stats">
+                <div class="stat-card">
+                    <label>Completed</label>
+                    <div class="val neon-green" id="stat-done">0</div>
+                </div>
+                <div class="stat-card">
+                    <label>Planned</label>
+                    <div class="val" id="stat-total">0</div>
+                </div>
+                <div class="stat-card">
+                    <label>Success Rate</label>
+                    <div class="val accent" id="stat-rate">0%</div>
+                </div>
+            </div>
+
+            <!-- Bar Chart -->
+            <div class="chart-card">
+                <h4 id="chart-label">Daily Breakdown</h4>
+                <div id="bar-chart" class="bar-chart"></div>
+            </div>
+        </section>
+
+        <!-- ====== VIEW: MISSION LOG (Today / Yesterday / Earlier) ====== -->
+        <section id="view-history" class="tab-view">
+            <h3 class="section-title">📜 Mission Log</h3>
+
+            <div class="history-summary-row">
+                <div class="summary-badge">
+                    <div class="sb-label">Today</div>
+                    <div class="sb-val" id="hist-today">0</div>
+                </div>
+                <div class="summary-badge">
+                    <div class="sb-label">Yesterday</div>
+                    <div class="sb-val" id="hist-yesterday">0</div>
+                </div>
+                <div class="summary-badge">
+                    <div class="sb-label">This Week</div>
+                    <div class="sb-val" id="hist-week">0</div>
+                </div>
+            </div>
+
+            <div id="history-today" class="history-group"></div>
+            <div id="history-yesterday" class="history-group"></div>
+            <div id="history-earlier" class="history-group"></div>
+        </section>
+
+        <!-- ====== VIEW: IDENTITY ====== -->
+        <section id="view-profile" class="tab-view">
+            <div class="profile-card">
+                <h3>👤 Identity Profile</h3>
+                <div class="field">
+                    <label>ID Handle</label>
+                    <input type="text" id="profile-name" readonly>
+                </div>
+                <hr class="neon-divider">
+                <h3>🎨 Hub Mood</h3>
+                <div class="mood-selector">
+                    <span class="mood-emoji" data-mood="growth" title="Growth">📈</span>
+                    <span class="mood-emoji" data-mood="calm" title="Calm">🧘</span>
+                    <span class="mood-emoji" data-mood="cyber" title="Cyber">🌌</span>
+                    <span class="mood-emoji" data-mood="solar" title="Solar">☀️</span>
+                </div>
+                <hr class="neon-divider">
+                <div class="creator-tag">Created by <span>Rehan Israr Ali</span></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ALARM OVERLAY -->
+    <div id="alarm-overlay" class="alarm-overlay" style="display:none;">
+        <div class="alarm-center">
+            <div class="alarm-bell-icon pulse">🔔</div>
+            <h2 id="alarm-task-header">DEADLINE ALERT!</h2>
+            <p id="alarm-task-msg"></p>
+            <button id="dismiss-alarm" class="btn-alarm-dismiss">✅ Dismiss</button>
+        </div>
+    </div>
+
+    <!-- SUCCESS SPLASH -->
+    <div id="success-splash" class="success-splash" style="display:none;">
+        <div class="splash-box">
+            <div class="success-text">✅ WELL DONE!</div>
+            <div class="success-sub" id="success-name-msg">Objective Resolved</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
